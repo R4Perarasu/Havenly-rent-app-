@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Havenly | Find Your Home</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f9f7;
+            color: #26352c;
+        }
+
+        header {
+            background: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #24734b;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            background: #24734b;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #e0f2e5, #f5f9ef);
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #66756b;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            background: white;
+            max-width: 950px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 5px 20px #ddd;
+        }
+
+        input, select {
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .search-btn {
+            background: #24734b;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 6px;
+        }
+
+        .localities {
+            padding: 35px 7%;
+        }
+
+        .localities h2 {
+            margin-bottom: 18px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .chip {
+            background: #e4f1e7;
+            color: #24734b;
+            padding: 11px 20px;
+            border-radius: 25px;
+            border: none;
+        }
+
+        .container {
+            padding: 25px 7%;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 25px;
+        }
+
+        .filters {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 2px 10px #eee;
+        }
+
+        .filters h3 {
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            margin-bottom: 22px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .filter-group input[type="checkbox"] {
+            min-width: auto;
+            flex: none;
+            margin-right: 8px;
+        }
+
+        .filter-group input[type="range"] {
+            width: 100%;
+            min-width: auto;
+        }
+
+        .properties-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #e5e5e5;
+            transition: 0.3s;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .property-info {
+            padding: 18px;
+        }
+
+        .property-info h3 {
+            margin-bottom: 8px;
+        }
+
+        .location {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            font-size: 22px;
+            color: #24734b;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-btn {
+            background: #24734b;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .heart {
+            border: none;
+            background: none;
+            font-size: 24px;
+            color: #777;
+        }
+
+        .heart.active {
+            color: red;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e4f1e7;
+            color: #24734b;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #777;
+            display: none;
+        }
+
+        .trust {
+            background: #e8f3eb;
+            padding: 35px 7%;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        footer {
+            background: #203d2d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Login popup */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .modal-content input,
+        .modal-content select {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            background: #24734b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .close {
+            float: right;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .switch {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .switch span {
+            color: #24734b;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media(max-width: 850px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .property-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 6px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .properties-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Havenly.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#properties">Find a Home</a>
+        <a href="#localities">Localities</a>
+        <button class="login-btn" onclick="openLogin()">Login</button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <h1>Find a Place You'll Love</h1>
+
+    <p>Discover rental homes and properties in your favourite localities.</p>
+
+    <div class="search-box">
+
+        <input type="text" id="searchInput"
+        placeholder="Enter locality or property name">
+
+        <select id="listingType">
+            <option value="all">Rent & Lease</option>
+            <option value="Rent">Rent</option>
+            <option value="Lease">Lease</option>
+        </select>
+
+        <select id="propertyType">
+            <option value="all">All Properties</option>
+            <option value="Apartment">Apartment</option>
+            <option value="Independent House">Independent House</option>
+            <option value="PG">PG</option>
+        </select>
+
+        <button class="search-btn" onclick="applyFilters()">Search</button>
+
+    </div>
+</section>
+
+<section class="localities" id="localities">
+
+    <h2>Explore Popular Localities</h2>
+
+    <div class="chips">
+        <button class="chip" onclick="selectLocality('Whitefield')">Whitefield</button>
+        <button class="chip" onclick="selectLocality('Mahadevapura')">Mahadevapura</button>
+        <button class="chip" onclick="selectLocality('Brookefield')">Brookefield</button>
+        <button class="chip" onclick="selectLocality('Marathahalli')">Marathahalli</button>
+        <button class="chip" onclick="selectLocality('Hoodi')">Hoodi</button>
+    </div>
+
+</section>
+
+<section class="container" id="properties">
+
+    <div class="content">
+
+        <aside class="filters">
+
+            <h3>Filters</h3>
+
+            <div class="filter-group">
+                <h4>Locality</h4>
+                <select id="localityFilter" onchange="applyFilters()">
+                    <option value="all">All Localities</option>
+                    <option value="Whitefield">Whitefield</option>
+                    <option value="Mahadevapura">Mahadevapura</option>
+                    <option value="Brookefield">Brookefield</option>
+                    <option value="Marathahalli">Marathahalli</option>
+                    <option value="Hoodi">Hoodi</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Maximum Budget</h4>
+                <p id="budgetValue">₹50,000</p>
+
+                <input type="range" id="budget"
+                min="5000" max="50000" step="1000" value="50000"
+                oninput="updateBudget()">
+            </div>
+
+            <div class="filter-group">
+                <h4>BHK</h4>
+
+                <label><input type="checkbox" name="bhk" value="1" onchange="applyFilters()"> 1 BHK</label>
+                <label><input type="checkbox" name="bhk" value="2" onchange="applyFilters()"> 2 BHK</label>
+                <label><input type="checkbox" name="bhk" value="3" onchange="applyFilters()"> 3 BHK</label>
+            </div>
+
+            <div class="filter-group">
+                <h4>Furnishing</h4>
+
+                <select id="furnishing" onchange="applyFilters()">
+                    <option value="all">All</option>
+                    <option value="Fully furnished">Fully Furnished</option>
+                    <option value="Semi-furnished">Semi Furnished</option>
+                    <option value="Unfurnished">Unfurnished</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Availability</h4>
+
+                <select id="availability" onchange="applyFilters()">
+                    <option value="all">Any Time</option>
+                    <option value="Ready to move">Ready to Move</option>
+                    <option value="Within 30 days">Within 30 Days</option>
+                </select>
+            </div>
+
+            <button class="search-btn" onclick="clearFilters()">Clear Filters</button>
+
+        </aside>
+
+        <main>
+
+            <div class="properties-header">
+
+                <h2>Available Properties</h2>
+
+                <select id="sort" onchange="applyFilters()">
+                    <option value="recommended">Recommended</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+
+            </div>
+
+            <div class="property-grid" id="propertyGrid"></div>
+
+            <div class="empty" id="emptyMessage">
+                <h3>No properties found!</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+<section class="trust">
+    <h2>Find Your Next Home With Confidence</h2>
+    <p>Explore properties, compare prices and discover your ideal locality.</p>
+</section>
+
+<footer>
+    <h2>Havenly.</h2>
+    <p>Find your place. Feel at home.</p>
+    <p>© 2026 Havenly. All rights reserved.</p>
+</footer>
+
+<!-- Login and Registration Modal -->
+
+<div class="modal" id="loginModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeLogin()">×</span>
+
+        <h2 id="modalTitle">Welcome Back!</h2>
+
+        <form id="authForm">
+
+            <input type="text" id="fullName"
+            placeholder="Full Name" style="display:none;">
+
+            <input type="email" placeholder="Email Address" required>
+
+            <input type="password" placeholder="Password" required>
+
+            <select id="role" style="display:none;">
+                <option value="Tenant">Tenant</option>
+                <option value="Owner">Property Owner</option>
+                <option value="Broker">Broker</option>
+            </select>
+
+            <button type="submit" id="authButton">Login</button>
+
+        </form>
+
+        <div class="switch">
+            <span id="switchText">Don't have an account?</span>
+            <span onclick="switchAuth()" id="switchButton">Register</span>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // Property sample data
+
+    const properties = [
+
+        {
+            id: 1,
+            title: "Bright 2 BHK Near ITPL",
+            locality: "Whitefield",
+            type: "Apartment",
+            listing: "Rent",
+            price: 18000,
+            deposit: 70000,
+            bhk: 2,
+            area: 1050,
+            furnishing: "Semi-furnished",
+            availability: "Ready to move",
+            image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800"
+        },
+
+        {
+            id: 2,
+            title: "Modern 1 BHK With Balcony",
+            locality: "Mahadevapura",
+            type: "Apartment",
+            listing: "Rent",
+            price: 12500,
+            deposit: 50000,
+            bhk: 1,
+            area: 650,
+            furnishing: "Fully furnished",
+            availability: "Ready to move",
+            image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+        },
+
+        {
+            id: 3,
+            title: "Spacious Family Home",
+            locality: "Brookefield",
+            type: "Independent House",
+            listing: "Lease",
+            price: 32000,
+            deposit: 150000,
+            bhk: 3,
+            area: 1450,
+            furnishing: "Unfurnished",
+            availability: "Within 30 days",
+            image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800"
+        },
+
+        {
+            id: 4,
+            title: "Cozy Private Room in PG",
+            locality: "Marathahalli",
+            type: "PG",
+            listing: "Rent",
+            price: 8500,
+            deposit: 15000,
+            bhk: 1,
+            area: 300,
+            furnishing: "Fully furnished",
+            availability: "Ready to move",
+            image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+        },
+
+        {
+            id: 5,
+            title: "Sunny 2 BHK Close to Metro",
+            locality: "Hoodi",
+            type: "Apartment",
+            listing: "Rent",
+            price: 22000,
+            deposit: 90000,
+            bhk: 2,
+            area: 1120,
+            furnishing: "Semi-furnished",
+            availability: "Within 30 days",
+            image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800"
+        },
+
+        {
+            id: 6,
+            title: "Premium 3 BHK Apartment",
+            locality: "Whitefield",
+            type: "Apartment",
+            listing: "Lease",
+            price: 38000,
+            deposit: 200000,
+            bhk: 3,
+            area: 1600,
+            furnishing: "Fully furnished",
+            availability: "Ready to move",
+            image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800"
+        }
+
+    ];
+
+    // Display properties
+
+    function displayProperties(data) {
+
+        const grid = document.getElementById("propertyGrid");
+
+        grid.innerHTML = "";
+
+        document.getElementById("emptyMessage").style.display =
+            data.length === 0 ? "block" : "none";
+
+        data.forEach(property => {
+
+            const card = document.createElement("div");
+
+            card.className = "property-card";
+
+            card.innerHTML = `
+
+                <img src="${property.image}" alt="Property image"
+                     onerror="this.src='https://placehold.co/800x400?text=Property+Image'">
+
+                <div class="property-info">
+
+                    <span class="tag">${property.listing}</span>
+
+                    <h3>${property.title}</h3>
+
+                    <p class="location">📍 ${property.locality}</p>
+
+                    <div class="price">
+                        ₹${property.price.toLocaleString("en-IN")}
+                        <small style="font-size:13px;"> / month</small>
+                    </div>
+
+                    <div class="details">
+                        <span>${property.bhk} BHK</span>
+                        <span>${property.area} sq.ft</span>
+                        <span>${property.furnishing}</span>
+                    </div>
+
+                    <p style="font-size:13px; color:#777; margin-bottom:12px;">
+                        Deposit: ₹${property.deposit.toLocaleString("en-IN")}
+                    </p>
+
+                    <p style="font-size:13px; margin-bottom:15px;">
+                        ${property.availability}
+                    </p>
+
+                    <div class="card-bottom">
+
+                        <button class="contact-btn"
+                        onclick="openLogin()">
+                            Contact Owner
+                        </button>
+
+                        <button class="heart"
+                        onclick="toggleHeart(this)">♡</button>
+
+                    </div>
+
+                </div>
+            `;
+
+            grid.appendChild(card);
+
+        });
+
+    }
+
+    // Search and filters
+
+    function applyFilters() {
+
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const listing = document.getElementById("listingType").value;
+
+        const type = document.getElementById("propertyType").value;
+
+        const locality = document.getElementById("localityFilter").value;
+
+        const budget = Number(document.getElementById("budget").value);
+
+        const furnishing = document.getElementById("furnishing").value;
+
+        const availability = document.getElementById("availability").value;
+
+        const selectedBHK = Array.from(
+            document.querySelectorAll('input[name="bhk"]:checked')
+        ).map(input => Number(input.value));
+
+        let filtered = properties.filter(property => {
+
+            return (
+
+                (property.title.toLowerCase().includes(search) ||
+                 property.locality.toLowerCase().includes(search)) &&
+
+                (listing === "all" || property.listing === listing) &&
+
+                (type === "all" || property.type === type) &&
+
+                (locality === "all" || property.locality === locality) &&
+
+                property.price <= budget &&
+
+                (selectedBHK.length === 0 ||
+                 selectedBHK.includes(property.bhk)) &&
+
+                (furnishing === "all" ||
+                 property.furnishing === furnishing) &&
+
+                (availability === "all" ||
+                 property.availability === availability)
+
+            );
+
+        });
+
+        const sort = document.getElementById("sort").value;
+
+        if (sort === "low") {
+            filtered.sort((a, b) => a.price - b.price);
+        }
+
+        if (sort === "high") {
+            filtered.sort((a, b) => b.price - a.price);
+        }
+
+        displayProperties(filtered);
+
+    }
+
+    // Update budget
+
+    function updateBudget() {
+
+        const budget = document.getElementById("budget").value;
+
+        document.getElementById("budgetValue").innerText =
+            "₹" + Number(budget).toLocaleString("en-IN");
+
+        applyFilters();
+
+    }
+
+    // Select locality
+
+    function selectLocality(locality) {
+
+        document.getElementById("searchInput").value = locality;
+
+        document.getElementById("localityFilter").value = "all";
+
+        applyFilters();
+
+        document.getElementById("properties").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+    // Clear filters
+
+    function clearFilters() {
+
+        document.getElementById("searchInput").value = "";
+
+        document.getElementById("listingType").value = "all";
+
+        document.getElementById("propertyType").value = "all";
+
+        document.getElementById("localityFilter").value = "all";
+
+        document.getElementById("budget").value = 50000;
+
+        document.getElementById("furnishing").value = "all";
+
+        document.getElementById("availability").value = "all";
+
+        document.getElementById("sort").value = "recommended";
+
+        document.querySelectorAll('input[name="bhk"]')
+            .forEach(input => input.checked = false);
+
+        updateBudget();
+
+    }
+
+    // Favourite button
+
+    function toggleHeart(button) {
+
+        button.classList.toggle("active");
+
+        button.innerText =
+            button.classList.contains("active") ? "♥" : "♡";
+
+    }
+
+    // Login modal
+
+    function openLogin() {
+
+        document.getElementById("loginModal").style.display = "flex";
+
+    }
+
+    function closeLogin() {
+
+        document.getElementById("loginModal").style.display = "none";
+
+    }
+
+    let isRegister = false;
+
+    function switchAuth() {
+
+        isRegister = !isRegister;
+
+        document.getElementById("modalTitle").innerText =
+            isRegister ? "Create Your Account" : "Welcome Back!";
+
+        document.getElementById("authButton").innerText =
+            isRegister ? "Register" : "Login";
+
+        document.getElementById("fullName").style.display =
+            isRegister ? "block" : "none";
+
+        document.getElementById("role").style.display =
+            isRegister ? "block" : "none";
+
+        document.getElementById("fullName").required = isRegister;
+
+        document.getElementById("switchText").innerText =
+            isRegister ? "Already have an account?" : "Don't have an account?";
+
+        document.getElementById("switchButton").innerText =
+            isRegister ? "Login" : "Register";
+
+    }
+
+    // Demo form submission
+
+    document.getElementById("authForm").addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        alert("This is a frontend demo. Real authentication will be added using Django.");
+
+        this.reset();
+
+        closeLogin();
+
+    });
+
+    // Close popup when clicking outside
+
+    document.getElementById("loginModal").addEventListener("click", function(event) {
+
+        if (event.target === this) {
+            closeLogin();
+        }
+
+    });
+
+    // Initial property display
+
+    displayProperties(properties);
+
+</script>
+
+</body>
+</html>
